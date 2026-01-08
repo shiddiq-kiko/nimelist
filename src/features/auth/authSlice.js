@@ -1,6 +1,5 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import axios from 'axios';
-import Toastify from 'toastify-js';
 
 const API_URL = 'http://localhost:3000';
 
