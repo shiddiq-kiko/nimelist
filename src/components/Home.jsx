@@ -47,16 +47,16 @@ export default function Home() {
   return (
     <div className="container">
       <div className="hero text-center py-5">
-         <div className="mb-4">
-            <img
-              src="https://vignette.wikia.nocookie.net/gup/images/d/d7/GUP_OoaraiSmall_9335.png/revision/latest?cb=20130222185232"
-              width="100"
-              height="120"
-              alt="logo"
-              style={{ filter: 'drop-shadow(0 5px 10px rgba(0,0,0,0.1))' }}
-            />
+        <div className="mb-4">
+          <img
+            src="https://vignette.wikia.nocookie.net/gup/images/d/d7/GUP_OoaraiSmall_9335.png/revision/latest?cb=20130222185232"
+            width="100"
+            height="120"
+            alt="logo"
+            style={{ filter: 'drop-shadow(0 5px 10px rgba(0,0,0,0.1))' }}
+          />
         </div>
-        <h1 className="display-4 font-weight-bold mb-3">Welcome to AniManga</h1>
+        <h1 className="display-4 font-weight-bold mb-3">Welcome to Nimelist</h1>
         <p className="lead text-muted">Discover the best anime and manga titles, updated daily.</p>
       </div>
 
@@ -68,26 +68,26 @@ export default function Home() {
           <div className="row flex-nowrap overflow-auto pb-3 custom-scrollbar" style={{ gap: '1rem' }}>
             {topAiring.map((anime) => (
               <div key={anime.mal_id} className="col-10 col-md-4 col-lg-3" style={{ flex: '0 0 auto' }}>
-                  <AnimeList anime={anime} />
+                <AnimeList anime={anime} />
               </div>
             ))}
           </div>
 
           <SectionHeader title="Top Upcoming Anime" link="/upcoming" icon="fas fa-calendar-alt" />
-           <div className="row flex-nowrap overflow-auto pb-3 custom-scrollbar" style={{ gap: '1rem' }}>
+          <div className="row flex-nowrap overflow-auto pb-3 custom-scrollbar" style={{ gap: '1rem' }}>
             {topUpcoming.map((anime) => (
               <div key={anime.mal_id} className="col-10 col-md-4 col-lg-3" style={{ flex: '0 0 auto' }}>
-                 <AnimeList anime={anime} />
+                <AnimeList anime={anime} />
               </div>
             ))}
           </div>
 
           <SectionHeader title="Top Popular Manga" link="/manga" icon="fas fa-book-open" />
-           <div className="row flex-nowrap overflow-auto pb-3 custom-scrollbar" style={{ gap: '1rem' }}>
+          <div className="row flex-nowrap overflow-auto pb-3 custom-scrollbar" style={{ gap: '1rem' }}>
             {topManga.map((manga) => (
-               <div key={manga.mal_id} className="col-10 col-md-4 col-lg-3" style={{ flex: '0 0 auto' }}>
-                  <MangaList manga={manga} />
-               </div>
+              <div key={manga.mal_id} className="col-10 col-md-4 col-lg-3" style={{ flex: '0 0 auto' }}>
+                <MangaList manga={manga} />
+              </div>
             ))}
           </div>
         </>

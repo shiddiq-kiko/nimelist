@@ -1,6 +1,6 @@
-# AniManga - Comprehensive Anime & Manga Library
+# Nimelist - Comprehensive Anime & Manga Library
 
-**AniManga** is a modern, responsive React application that serves as a discovery hub for anime and manga enthusiasts. Built with the **Jikan API v4** (unofficial MyAnimeList API), it offers a rich user experience for browsing, searching, and exploring detailed information about your favorite titles, characters, and voice actors.
+**Nimelist** is a modern, responsive React application that serves as a discovery hub for anime and manga enthusiasts. Built with the **Jikan API v4** (unofficial MyAnimeList API), it offers a rich user experience for browsing, searching, and exploring detailed information about your favorite titles, characters, and voice actors.
 
 ## 🚀 Features
 
@@ -106,8 +106,8 @@ src/
 
 1.  **Clone the repository**:
     ```bash
-    git clone https://github.com/your-username/animanga-library.git
-    cd animanga-library
+    git clone https://github.com/shiddiq-kiko/react-challenge
+    cd Nimelist-library
     ```
 
 2.  **Install dependencies**:
