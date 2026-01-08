@@ -1,79 +1,38 @@
 import React from "react";
-import { Link, useHistory } from "react-router-dom";
-import { useDispatch, useSelector } from "react-redux";
-import { logout } from "../features/auth/authSlice";
-import Toastify from "toastify-js";
+import { Link } from "react-router-dom";
+import ThemeToggle from "./ThemeToggle.jsx";
 
 function Navbar() {
-  const history = useHistory();
-  const dispatch = useDispatch();
-  const { token } = useSelector((state) => state.auth);
-
-  const handleOnClickLogout = () => {
-    dispatch(logout());
-    history.push("/");
-    Toastify({
-      text: "Have a Nice Day",
-      backgroundColor: "linear-gradient(to right, #00b09b, #96c93d)",
-    }).showToast();
-  };
-
   return (
-    <nav className="navbar navbar-expand-lg navbar-light bg-light">
-      <div className="container">
-        <Link to="/">
+    <nav className="navbar navbar-expand-lg">
+      <div className="container d-flex justify-content-between align-items-center">
+        <Link className="navbar-brand d-flex align-items-center" to="/">
           <img
-            className="navbar-brand"
             src="https://vignette.wikia.nocookie.net/gup/images/d/d7/GUP_OoaraiSmall_9335.png/revision/latest?cb=20130222185232"
-            width="40"
-            height="50"
+            width="35"
+            height="45"
             alt="logo"
+            className="mr-2"
           />
+          <span className="d-none d-sm-inline">Nimelist</span>
         </Link>
-        <button
-          className="navbar-toggler"
-          type="button"
-          data-toggle="collapse"
-          data-target="#navbarNav"
-        >
-          <span className="navbar-toggler-icon"></span>
-        </button>
-        <div className="collapse navbar-collapse" id="navbarNav">
-          <ul className="navbar-nav mr-auto">
-            <li className="nav-item">
+
+        <div className="d-flex align-items-center">
+          <ul className="navbar-nav flex-row mr-3">
+            <li className="nav-item px-2">
               <Link to="/anime" className="nav-link">
-                <i className="fas fa-tv"></i> Anime
+                <i className="fas fa-tv d-sm-none"></i>
+                <span className="d-none d-sm-inline">Anime</span>
               </Link>
             </li>
-            <li className="nav-item">
+            <li className="nav-item px-2">
               <Link to="/manga" className="nav-link">
-                <i className="fas fa-book"></i> Manga
+                <i className="fas fa-book d-sm-none"></i>
+                <span className="d-none d-sm-inline">Manga</span>
               </Link>
             </li>
-            {token && (
-              <li className="nav-item">
-                <Link to="/favorites" className="nav-link">
-                  <i className="fas fa-heart text-danger"></i> My Favorites
-                </Link>
-              </li>
-            )}
           </ul>
-          <ul className="navbar-nav">
-            <li className="nav-item">
-              {!token ? (
-                <Link to="/login" className="nav-link btn btn-secondary text-light">
-                  <i className="fas fa-sign-in-alt"></i> Login
-                </Link>
-              ) : (
-                <button
-                  onClick={handleOnClickLogout}
-                  className="nav-link btn btn-secondary text-light"
-                >
-                  <i className="fas fa-sign-out-alt"></i> Logout
-                </button>
-              )}
-            </li>
-          </ul>
+          <ThemeToggle />
         </div>
       </div>
     </nav>

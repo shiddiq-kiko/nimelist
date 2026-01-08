@@ -2,149 +2,122 @@
   text-align: center;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-  margin-top: 100px;
-  /* display: flex;
+.main {
+  min-height: calc(100vh - 80px);
+  display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center; */
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.text-muted {
-  margin-top: 0px;
-  font-size: 15px;
-}
-
-.home {
-  margin-top: 20px;
 }
 
 .home .btn {
-  margin: 20px;
-}
-
-.main {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
-}
-
-.App-link {
-  color: #61dafb;
-}
-
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-.App {
-  max-height: 100vh;
-  overflow: auto;
+  margin: 10px;
+  padding: 12px 25px;
+  font-size: 1.1rem;
+  border-radius: 50px !important;
+  font-weight: 600;
 }
 
 .list {
-  max-height: 550px;
-  height: 400px;
-  width: 350px;
-  max-width: 350px;
-  overflow: auto;
-  text-align: justify;
-  margin: 10px;
-}
-
-.row {
-  display: flex;
-  flex-wrap: wrap;
-}
-
-.col {
-  margin: 0 20px;
-}
-
-.container {
-  width: 80%;
-  margin: auto;
-  margin-top: 20px;
+  margin-bottom: 20px;
 }
 
 .card-img-top {
-  max-height: 350px;
-  height: 400px;
-  /* width: 350px; */
-  max-width: 350px;
-  /* po */
-}
-
-.overlay {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  height: 100%;
   width: 100%;
-  opacity: 0;
-  transition: 0.5s ease;
-  background-color: rgb(64, 67, 68);
-  overflow: auto;
-}
-
-.card:hover .overlay {
-  opacity: 1;
-}
-
-.text {
-  color: white;
-  font-size: 20px;
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  -webkit-transform: translate(-50%, -50%);
-  -ms-transform: translate(-50%, -50%);
-  transform: translate(-50%, -50%);
-  text-align: center;
-}
-
-a {
-  cursor: pointer;
+  height: 350px;
+  object-fit: cover;
 }
 
 .detail {
-  margin-top: 25px;
-  max-height: 650px;
-  overflow: auto;
-  font-size: medium;
-}
-.detail-img {
-  /* margin-left: 65px; */
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  max-height: 250px;
-  max-width: 150px;
+  margin-top: 30px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.05);
 }
 
-.login {
-  height: 370px;
-  margin-top: auto;
-  margin-bottom: auto;
-  width: 400px;
-  background-color: rgba(0,0,0,0.5) !important;
+[data-theme='dark'] .detail {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+[data-theme='dark'] .detail .text-dark {
+    color: var(--text-color) !important;
+}
+
+.detail-img {
+  width: 100%;
+  border-radius: 8px;
+}
+
+.main {
+    color: var(--text-color);
+}
+
+/* Synopsis truncation */
+.text-truncate-custom {
+    display: -webkit-box;
+    -webkit-line-clamp: 5;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.gap-2 {
+    gap: 0.5rem;
+}
+
+/* Navbar simplification helpers */
+.navbar-nav .nav-link {
+    padding-right: .5rem !important;
+    padding-left: .5rem !important;
+}
+
+/* Custom Scrollbar */
+.custom-scrollbar::-webkit-scrollbar {
+    height: 8px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+    background-color: var(--secondary-color);
+    border-radius: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background-color: var(--primary-color);
+}
+
+/* Embed Responsive fallback if bootstrap js/css is missing specific parts */
+.embed-responsive {
+    position: relative;
+    display: block;
+    width: 100%;
+    padding: 0;
+    overflow: hidden;
+}
+
+.embed-responsive::before {
+    display: block;
+    content: "";
+}
+
+.embed-responsive-16by9::before {
+    padding-top: 56.25%;
+}
+
+.embed-responsive .embed-responsive-item,
+.embed-responsive iframe,
+.embed-responsive embed,
+.embed-responsive object,
+.embed-responsive video {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+@media (max-width: 576px) {
+    .container {
+        width: 95%;
+    }
 }

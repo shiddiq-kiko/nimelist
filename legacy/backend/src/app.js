@@ -1,4 +1,5 @@
-if (process.env.NODE_ENV === "development") require("dotenv").config();
+const path = require('path');
+require("dotenv").config({ path: path.join(__dirname, '../.env') });
 const express = require("express");
 const app = express();
 const routes = require("./routes");

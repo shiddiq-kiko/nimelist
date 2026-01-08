@@ -46,7 +46,9 @@ class User extends sequelize.Sequelize.Model{}
     sequelize,
     hooks: {
       beforeCreate: (user, option) => {
-        user.password = hashPassword(user.password)
+        if (user.password) {
+          user.password = hashPassword(user.password)
+        }
       }
     }
   });

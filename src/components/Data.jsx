@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { useParams } from "react-router-dom";
-import { getDetail } from "../services/jikanService";
+import { getDetail, getAnimeCharacters, getMangaCharacters, getNews } from "../services/jikanService";
 import Loading from "./Loading";
 import DataDetail from "./DataDetail.jsx";
 import Toastify from "toastify-js";
@@ -8,6 +8,8 @@ import Toastify from "toastify-js";
 const Data = () => {
   const { type, id } = useParams();
   const [data, setData] = useState(null);
+  const [characters, setCharacters] = useState([]);
+  const [news, setNews] = useState([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -16,6 +18,20 @@ const Data = () => {
       try {
         const detail = await getDetail(type.toLowerCase(), id);
         setData(detail);
+
+        // Fetch Characters
+        let chars = [];
+        if (type.toLowerCase() === 'anime') {
+          chars = await getAnimeCharacters(id);
+        } else if (type.toLowerCase() === 'manga') {
+            chars = await getMangaCharacters(id);
+        }
+        setCharacters(chars);
+
+        // Fetch News
+        const newsData = await getNews(type.toLowerCase(), id);
+        setNews(newsData);
+
       } catch (err) {
         Toastify({
           text: "Failed to fetch details",
@@ -34,7 +50,7 @@ const Data = () => {
   return (
     <div className="container">
       <div className="data-detail">
-        <DataDetail el={data} />
+        <DataDetail el={data} characters={characters} news={news} type={type.toLowerCase()} />
       </div>
     </div>
   );

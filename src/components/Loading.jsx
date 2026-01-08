@@ -1,11 +1,12 @@
 import React from "react";
-import logo from '../logo.svg'
 
 function Loading() {
   return (
-    <div className="container text-center mt-5">
-      <img src={logo} className="App-logo" alt="loading" />
-      <p>Loading...</p>
+    <div className="container d-flex flex-column align-items-center justify-content-center mt-5" style={{ minHeight: '300px' }}>
+      <div className="loading-spinner"></div>
+      <p className="mt-3 font-weight-bold" style={{ color: 'var(--primary-color)', letterSpacing: '1px' }}>
+        FETCHING DATA...
+      </p>
     </div>
   );
 }
